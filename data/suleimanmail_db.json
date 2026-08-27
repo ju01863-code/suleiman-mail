@@ -1,0 +1,898 @@
+{
+  "users": [
+    {
+      "userId": "USR-SUPERADMIN",
+      "fullName": "Super Admin - مدير النظام",
+      "email": "infimartbd@gmail.com",
+      "role": "super_admin",
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "passwordHash": "$2b$10$26FRyZyRNSb8LKOifHPJaeDwxVMm/zoot7DPmSocYkfUUhBg.3lNG"
+    },
+    {
+      "userId": "USR-YASER",
+      "fullName": "ياسر محمد - Yaser Mohammed",
+      "email": "yaser@suleiman.com",
+      "role": "employee",
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "passwordHash": "$2b$10$xAsxwjpsf43q.N6wpB1upuwIcEX980ETiKlM8YbiJ1ZuXxcoLHqf6"
+    },
+    {
+      "userId": "USR-ADMIN2",
+      "fullName": "سليمان خالد - Suleiman Khalid",
+      "email": "admin@suleiman.com",
+      "role": "admin",
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "passwordHash": "$2b$10$26FRyZyRNSb8LKOifHPJaeDwxVMm/zoot7DPmSocYkfUUhBg.3lNG"
+    }
+  ],
+  "branches": [
+    {
+      "branchId": "BR-01",
+      "branchNameAr": "الهايبر / مستودع الهايبر",
+      "branchNameEn": "Hyper / Hyper Warehouse",
+      "branchEmail": "dab.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "dab.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الهايبر",
+        "Hyper"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-01",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "dab.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-02",
+      "branchNameAr": "الفاخرية / مستودع الفاخرية",
+      "branchNameEn": "Fakhreah / Fakhreah Warehouse",
+      "branchEmail": "fakhreah.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "fakhreah.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الفاخرية",
+        "Fakhriyah"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-02",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "fakhreah.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-03",
+      "branchNameAr": "الشاطئ / مستودع الشاطئ",
+      "branchNameEn": "Shati / Shati Warehouse",
+      "branchEmail": "shati.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "shati.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الشاطئ",
+        "Shati"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-03",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "shati.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-04",
+      "branchNameAr": "المنتزه / مستودع الظهران المنتزه",
+      "branchNameEn": "Montazah / Dammam Montazah Warehouse",
+      "branchEmail": "montazah.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "montazah.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "المنتزه",
+        "الظهران المنتزه",
+        "Muntazah"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-04",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "montazah.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-05",
+      "branchNameAr": "الضاحية / مستودع الضاحية",
+      "branchNameEn": "Dahiyah / Dahiyah Warehouse",
+      "branchEmail": "kingfahd.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "kingfahd.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الضاحية",
+        "Dhahiyah"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-05",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "kingfahd.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-06",
+      "branchNameAr": "تاروت / مستودع تاروت",
+      "branchNameEn": "Taroot / Taroot Warehouse",
+      "branchEmail": "taroot.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "taroot.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "تاروت",
+        "Tarout"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-06",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "taroot.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-07",
+      "branchNameAr": "سيهات / مستودع سيهات",
+      "branchNameEn": "Sehat / Sehat Warehouse",
+      "branchEmail": "sehat.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "sehat.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "سيهات",
+        "Saihat"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-07",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "sehat.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-08",
+      "branchNameAr": "العزيزية / مستودع العزيزية",
+      "branchNameEn": "Aziziyah / Aziziyah Warehouse",
+      "branchEmail": "azizieyh.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "azizieyh.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "العزيزية",
+        "Aziziyah"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-08",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "azizieyh.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-09",
+      "branchNameAr": "العليا / مستودع العليا",
+      "branchNameEn": "Olaya / Olaya Warehouse",
+      "branchEmail": "olaya.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "olaya.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "العليا",
+        "Olaya"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-09",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "olaya.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-10",
+      "branchNameAr": "بستان / مستودع البستان",
+      "branchNameEn": "Bustan / Bustan Warehouse",
+      "branchEmail": "bustan.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "bustan.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "بستان",
+        "البستان",
+        "Bustan"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-10",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "bustan.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-11",
+      "branchNameAr": "الجبيل / مستودع الجبيل",
+      "branchNameEn": "Jubail / Jubail Warehouse",
+      "branchEmail": "merqab.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "merqab.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الجبيل",
+        "Jubail"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-11",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "merqab.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-12",
+      "branchNameAr": "الحفر / مستودع حفر الباطن",
+      "branchNameEn": "Hafar / Hafar Al-Batin Warehouse",
+      "branchEmail": "masyaf.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "masyaf.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الحفر",
+        "حفر الباطن",
+        "Hafar"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-12",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "masyaf.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-13",
+      "branchNameAr": "المبرز / مستودع المبرز",
+      "branchNameEn": "Mubarraz / Mubarraz Warehouse",
+      "branchEmail": "mubarraz.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "mubarraz.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "المبرز",
+        "Mubarraz"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-13",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "mubarraz.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-14",
+      "branchNameAr": "الهفوف / مستودع فرع السلمانية",
+      "branchNameEn": "Hofuf / Salmanyeh Branch Warehouse",
+      "branchEmail": "salmanyeh.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "salmanyeh.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الهفوف",
+        "السلمانية",
+        "Hofuf"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-14",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "salmanyeh.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-15",
+      "branchNameAr": "شهابي / مستودع الشهابي",
+      "branchNameEn": "Shehabi / Shehabi Warehouse",
+      "branchEmail": "shehab.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "shehab.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "شهابي",
+        "الشهابي",
+        "Shahabi"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-15",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "shehab.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-16",
+      "branchNameAr": "الخفجي / مستودع الخفجي",
+      "branchNameEn": "Khafji / Khafji Warehouse",
+      "branchEmail": "jawhara.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "jawhara.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الخفجي",
+        "Khafji"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-16",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "jawhara.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-17",
+      "branchNameAr": "مستودع الفرسان / الفرسان",
+      "branchNameEn": "Fursan Warehouse / Fursan",
+      "branchEmail": "for.branch@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "for.branch@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الفرسان",
+        "مستودع الفرسان",
+        "Fursan"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-17",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "for.branch@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-18",
+      "branchNameAr": "الاونلاين / مستودع اونلاين",
+      "branchNameEn": "Online / Online Warehouse",
+      "branchEmail": "onlineinventory@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "onlineinventory@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الاونلاين",
+        "اونلاين",
+        "Online"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-18",
+      "isWarehouse": true,
+      "alternateEmails": [
+        "onlineinventory@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-19",
+      "branchNameAr": "الرياض نرجس / فرع النرجس",
+      "branchNameEn": "Riyadh Narjis / Narjis Branch",
+      "branchEmail": "riyadh@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "riyadh@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "نرجس",
+        "النرجس",
+        "الرياض نرجس",
+        "Narjis"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-19",
+      "isWarehouse": false,
+      "alternateEmails": [
+        "riyadh@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-20",
+      "branchNameAr": "الرئيسي الفرسان",
+      "branchNameEn": "Main Al Fursan",
+      "branchEmail": "main.fursan@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "main.fursan@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الرئيسي الفرسان",
+        "Main Fursan"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-20",
+      "isWarehouse": false,
+      "alternateEmails": [
+        "main.fursan@shatialwasl.com.sa"
+      ]
+    },
+    {
+      "branchId": "BR-21",
+      "branchNameAr": "الرئيسي الخالدية",
+      "branchNameEn": "Main Al Khalidiyah",
+      "branchEmail": "main.khalidiyah@shatialwasl.com.sa",
+      "alternativeEmails": [
+        "main.khalidiyah@shatialwasl.com.sa"
+      ],
+      "aliases": [
+        "الرئيسي الخالدية",
+        "Main Khalidiyah"
+      ],
+      "active": true,
+      "createdAt": "2026-08-26T11:05:59.263Z",
+      "updatedAt": "2026-08-26T11:05:59.263Z",
+      "branchCode": "BR-21",
+      "isWarehouse": false,
+      "alternateEmails": [
+        "main.khalidiyah@shatialwasl.com.sa"
+      ]
+    }
+  ],
+  "actionTypes": [
+    {
+      "actionId": "ACT-01",
+      "nameAr": "جرد سوالب",
+      "nameEn": "Negative Stock Discrepancy Audit",
+      "active": true,
+      "order": 1,
+      "createdAt": "2026-08-26T11:05:59.263Z"
+    },
+    {
+      "actionId": "ACT-02",
+      "nameAr": "طلب نواقص من المستودعات إلى الفروع",
+      "nameEn": "Warehouse to Branch Shortage Request",
+      "active": true,
+      "order": 2,
+      "createdAt": "2026-08-26T11:05:59.263Z"
+    },
+    {
+      "actionId": "ACT-03",
+      "nameAr": "طلب تحويل من فرع إلى فرع",
+      "nameEn": "Branch to Branch Transfer Request",
+      "active": true,
+      "order": 3,
+      "createdAt": "2026-08-26T11:05:59.263Z"
+    },
+    {
+      "actionId": "ACT-04",
+      "nameAr": "جرد تحت المعالجة",
+      "nameEn": "Inventory Under Processing",
+      "active": true,
+      "order": 4,
+      "createdAt": "2026-08-26T11:05:59.263Z"
+    },
+    {
+      "actionId": "ACT-05",
+      "nameAr": "التحقق من المنتجات المتوقفة عن البيع آخر 15 يومًا",
+      "nameEn": "Discontinued Sales Verification (Last 15 Days)",
+      "active": true,
+      "order": 5,
+      "createdAt": "2026-08-26T11:05:59.263Z"
+    },
+    {
+      "actionId": "ACT-06",
+      "nameAr": "التحقق من المنتجات الراكدة",
+      "nameEn": "Dead Stock Verification",
+      "active": true,
+      "order": 6,
+      "createdAt": "2026-08-26T11:05:59.263Z"
+    },
+    {
+      "actionId": "ACT-07",
+      "nameAr": "التحويلات الدورية بين الفروع",
+      "nameEn": "Periodic Branch Transfers",
+      "active": true,
+      "order": 7,
+      "createdAt": "2026-08-26T11:05:59.263Z"
+    },
+    {
+      "actionId": "ACT-08",
+      "nameAr": "تقرير المنتجات التي لا توجد عليها مبيعات خلال 30 يومًا",
+      "nameEn": "Zero Sales Report (Last 30 Days)",
+      "active": true,
+      "order": 8,
+      "createdAt": "2026-08-26T11:05:59.263Z"
+    }
+  ],
+  "requests": [
+    {
+      "requestId": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
+      "reference": "SAT109303",
+      "ownerUserId": "USR-SUPERADMIN",
+      "ownerName": "Super Admin - مدير النظام",
+      "ownerEmail": "infimartbd@gmail.com",
+      "branchId": "BR-07",
+      "branchNameAr": "سيهات / مستودع سيهات",
+      "branchNameEn": "Sehat / Sehat Warehouse",
+      "branchEmail": "sehat.branch@shatialwasl.com.sa",
+      "actionId": "ACT-01",
+      "actionNameAr": "جرد سوالب",
+      "actionNameEn": "Negative Stock Discrepancy Audit",
+      "subject": "طلب تحويل بضاعة عاجل - فرع سيهات - تجربة تشغيلية معتمدة",
+      "notes": "يرجى تأكيد كميات الأصناف المحولة في أقرب وقت.",
+      "priority": "urgent",
+      "createdAt": "2026-08-26T13:05:19.270Z",
+      "status": "new_reply",
+      "replyCount": 2,
+      "messageCount": 2,
+      "attachmentCount": 1,
+      "outboundMessageId": "<a003e6a9-e343-6de5-3612-2947789f2b6c@gmail.com>",
+      "threadRootMessageId": "<a003e6a9-e343-6de5-3612-2947789f2b6c@gmail.com>",
+      "lastMessageAt": "2026-08-26T13:05:20.386Z",
+      "lastOutgoingAt": "2026-08-26T13:05:20.385Z",
+      "lastIncomingAt": "2026-08-26T13:05:20.386Z",
+      "firstBranchReplyAt": "2026-08-26T13:05:20.387Z"
+    },
+    {
+      "requestId": "f4c838c1-3795-43ff-a999-250be5b46f22",
+      "reference": "SAT109302",
+      "ownerUserId": "USR-SUPERADMIN",
+      "ownerName": "Super Admin - مدير النظام",
+      "ownerEmail": "infimartbd@gmail.com",
+      "branchId": "BR-07",
+      "branchNameAr": "سيهات / مستودع سيهات",
+      "branchNameEn": "Sehat / Sehat Warehouse",
+      "branchEmail": "sehat.branch@shatialwasl.com.sa",
+      "actionId": "ACT-01",
+      "actionNameAr": "جرد سوالب",
+      "actionNameEn": "Negative Stock Discrepancy Audit",
+      "subject": "طلب تحويل بضاعة عاجل - فرع سيهات - تجربة تشغيلية معتمدة",
+      "notes": "يرجى تأكيد كميات الأصناف المحولة في أقرب وقت.",
+      "priority": "urgent",
+      "createdAt": "2026-08-26T13:04:34.450Z",
+      "status": "new_reply",
+      "replyCount": 4,
+      "messageCount": 4,
+      "attachmentCount": 1,
+      "outboundMessageId": "<1f7cbea6-30e2-dfe2-932b-8d20b8b395ca@gmail.com>",
+      "threadRootMessageId": "<1f7cbea6-30e2-dfe2-932b-8d20b8b395ca@gmail.com>",
+      "lastMessageAt": "2026-08-26T13:04:35.748Z",
+      "lastOutgoingAt": "2026-08-26T13:04:35.748Z",
+      "lastIncomingAt": "2026-08-26T13:04:35.748Z",
+      "firstBranchReplyAt": "2026-08-26T13:04:35.159Z"
+    },
+    {
+      "requestId": "87162d37-458e-4632-b3f9-f207c9018d21",
+      "reference": "SAT109301",
+      "ownerUserId": "USR-SUPERADMIN",
+      "ownerName": "Super Admin - مدير النظام",
+      "ownerEmail": "infimartbd@gmail.com",
+      "branchId": "BR-07",
+      "branchNameAr": "سيهات / مستودع سيهات",
+      "branchNameEn": "Sehat / Sehat Warehouse",
+      "branchEmail": "sehat.branch@shatialwasl.com.sa",
+      "actionId": "ACT-01",
+      "actionNameAr": "جرد سوالب",
+      "actionNameEn": "Negative Stock Discrepancy Audit",
+      "subject": "طلب تحويل بضاعة عاجل - فرع سيهات - تجربة تشغيلية معتمدة",
+      "notes": "يرجى تأكيد كميات الأصناف المحولة في أقرب وقت.",
+      "priority": "urgent",
+      "createdAt": "2026-08-26T13:04:17.339Z",
+      "status": "draft",
+      "replyCount": 0,
+      "messageCount": 0,
+      "attachmentCount": 0
+    }
+  ],
+  "messages": [
+    {
+      "requestId": "f4c838c1-3795-43ff-a999-250be5b46f22",
+      "senderType": "system",
+      "senderEmail": "infimartbd@gmail.com",
+      "senderName": "Super Admin - مدير النظام",
+      "recipientEmail": "sehat.branch@shatialwasl.com.sa",
+      "subject": "[SAT109302] طلب تحويل بضاعة عاجل - فرع سيهات - تجربة تشغيلية معتمدة",
+      "body": "السلام عليكم ورحمة الله وبركاته،\n\nالسادة في سيهات / مستودع سيهات المحترمين،\n\nنود إفادتكم بوجود طلب جديد برقم مرجع: SAT109302\n\nالإجراء المطلوب: جرد سوالب\nالأولوية: عاجل\n\nالملاحظات والتفاصيل:\nيرجى تأكيد كميات الأصناف المحولة في أقرب وقت.\n\nتنبيه هام للفرع:\nيرجى الضغط على (رد / Reply) على هذا الإيميل للحفاظ على رقم المرجع واستمرار المحادثة وسرعة المعالجة.",
+      "internetMessageId": "<1f7cbea6-30e2-dfe2-932b-8d20b8b395ca@gmail.com>",
+      "rawHeaders": {
+        "message-id": "<1f7cbea6-30e2-dfe2-932b-8d20b8b395ca@gmail.com>"
+      },
+      "messageInternalId": "MSG-1897d9f6-02ea-4d9a-8feb-7ad214ec3b27"
+    },
+    {
+      "requestId": "f4c838c1-3795-43ff-a999-250be5b46f22",
+      "internetMessageId": "<branch-reply-001-1787749475159@shatialwasl.com.sa>",
+      "inReplyTo": "<1f7cbea6-30e2-dfe2-932b-8d20b8b395ca@gmail.com>",
+      "references": [
+        "<1f7cbea6-30e2-dfe2-932b-8d20b8b395ca@gmail.com>"
+      ],
+      "direction": "incoming",
+      "from": "sehat.branch@shatialwasl.com.sa",
+      "to": [
+        "infimartbd@gmail.com"
+      ],
+      "cc": [],
+      "subject": "Re: [SAT109302] طلب تحويل بضاعة عاجل - فرع سيهات - تجربة تشغيلية معتمدة",
+      "textBody": "تم استلام الطلب رقم SAT109302 وجاري تجهيز البضاعة للتحويل فوراً.\n\nتحياتنا,\nإدارة فرع سيهات",
+      "htmlBody": "<p>تم استلام الطلب رقم SAT109302 وجاري تجهيز البضاعة للتحويل فوراً.<br><br>تحياتنا,<br>إدارة فرع سيهات</p>",
+      "receivedAt": "2026-08-26T13:04:35.159Z",
+      "hasAttachments": true,
+      "attachmentCount": 1,
+      "senderName": "فرع سيهات - المستودع",
+      "messageInternalId": "MSG-a4d204bc-2af4-4d20-ab1d-6caa47ceee0a"
+    },
+    {
+      "requestId": "f4c838c1-3795-43ff-a999-250be5b46f22",
+      "senderType": "employee",
+      "senderEmail": "infimartbd@gmail.com",
+      "senderName": "Super Admin - مدير النظام",
+      "recipientEmail": "sehat.branch@shatialwasl.com.sa",
+      "subject": "Re: [SAT109302] طلب تحويل بضاعة عاجل - فرع سيهات - تجربة تشغيلية معتمدة",
+      "body": "شكراً لكم، تم اعتماد الاستلام وبانتظار بوليصة الشحن النهائية.",
+      "internetMessageId": "<7684c662-ab9f-ad7e-d1b0-cb16c547f58b@gmail.com>",
+      "rawHeaders": {
+        "message-id": "<7684c662-ab9f-ad7e-d1b0-cb16c547f58b@gmail.com>",
+        "in-reply-to": "<branch-reply-001-1787749475159@shatialwasl.com.sa>",
+        "references": "<1f7cbea6-30e2-dfe2-932b-8d20b8b395ca@gmail.com> <branch-reply-001-1787749475159@shatialwasl.com.sa>"
+      },
+      "messageInternalId": "MSG-c017ddb3-728d-42f1-b683-a28a03c3dcad"
+    },
+    {
+      "requestId": "f4c838c1-3795-43ff-a999-250be5b46f22",
+      "internetMessageId": "<branch-reply-002-1787749475748@shatialwasl.com.sa>",
+      "inReplyTo": "<7684c662-ab9f-ad7e-d1b0-cb16c547f58b@gmail.com>",
+      "references": [
+        "<1f7cbea6-30e2-dfe2-932b-8d20b8b395ca@gmail.com>",
+        "<branch-reply-001-1787749475159@shatialwasl.com.sa>",
+        "<7684c662-ab9f-ad7e-d1b0-cb16c547f58b@gmail.com>"
+      ],
+      "direction": "incoming",
+      "from": "sehat.branch@shatialwasl.com.sa",
+      "to": [
+        "infimartbd@gmail.com"
+      ],
+      "cc": [],
+      "subject": "Re: [SAT109302] طلب تحويل بضاعة عاجل - فرع سيهات - تجربة تشغيلية معتمدة",
+      "textBody": "تم إرفاق بوليصة الشحن رقم BL-994827 والتحويل تم بنجاح.",
+      "htmlBody": "<p>تم إرفاق بوليصة الشحن رقم BL-994827 والتحويل تم بنجاح.</p>",
+      "receivedAt": "2026-08-26T13:04:35.748Z",
+      "hasAttachments": false,
+      "attachmentCount": 0,
+      "senderName": "فرع سيهات - المستودع",
+      "messageInternalId": "MSG-80f2c294-4782-4dd2-95fc-958965fd116c"
+    },
+    {
+      "requestId": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
+      "senderType": "system",
+      "senderEmail": "infimartbd@gmail.com",
+      "senderName": "Super Admin - مدير النظام",
+      "recipientEmail": "sehat.branch@shatialwasl.com.sa",
+      "subject": "[SAT109303] طلب تحويل بضاعة عاجل - فرع سيهات - تجربة تشغيلية معتمدة",
+      "body": "السلام عليكم ورحمة الله وبركاته،\n\nالسادة في سيهات / مستودع سيهات المحترمين،\n\nنود إفادتكم بوجود طلب جديد برقم مرجع: SAT109303\n\nالإجراء المطلوب: جرد سوالب\nالأولوية: عاجل\n\nالملاحظات والتفاصيل:\nيرجى تأكيد كميات الأصناف المحولة في أقرب وقت.\n\nتنبيه هام للفرع:\nيرجى الضغط على (رد / Reply) على هذا الإيميل للحفاظ على رقم المرجع واستمرار المحادثة وسرعة المعالجة.",
+      "internetMessageId": "<a003e6a9-e343-6de5-3612-2947789f2b6c@gmail.com>",
+      "rawHeaders": {
+        "message-id": "<a003e6a9-e343-6de5-3612-2947789f2b6c@gmail.com>"
+      },
+      "messageInternalId": "MSG-2727af81-1b14-4095-b414-40a60c1e0572"
+    },
+    {
+      "requestId": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
+      "internetMessageId": "<branch-reply-001-1787749520386@shatialwasl.com.sa>",
+      "inReplyTo": "<a003e6a9-e343-6de5-3612-2947789f2b6c@gmail.com>",
+      "references": [
+        "<a003e6a9-e343-6de5-3612-2947789f2b6c@gmail.com>"
+      ],
+      "direction": "incoming",
+      "from": "sehat.branch@shatialwasl.com.sa",
+      "to": [
+        "infimartbd@gmail.com"
+      ],
+      "cc": [],
+      "subject": "Re: [SAT109303] طلب تحويل بضاعة عاجل - فرع سيهات - تجربة تشغيلية معتمدة",
+      "textBody": "تم استلام الطلب رقم SAT109303 وجاري تجهيز البضاعة للتحويل فوراً.\n\nتحياتنا,\nإدارة فرع سيهات",
+      "htmlBody": "<p>تم استلام الطلب رقم SAT109303 وجاري تجهيز البضاعة للتحويل فوراً.<br><br>تحياتنا,<br>إدارة فرع سيهات</p>",
+      "receivedAt": "2026-08-26T13:05:20.386Z",
+      "hasAttachments": true,
+      "attachmentCount": 1,
+      "senderName": "فرع سيهات - المستودع",
+      "messageInternalId": "MSG-18d280bc-9d14-4e5d-ae0f-44b2877f3226"
+    }
+  ],
+  "attachments": [
+    {
+      "messageId": "MSG-a4d204bc-2af4-4d20-ab1d-6caa47ceee0a",
+      "requestId": "f4c838c1-3795-43ff-a999-250be5b46f22",
+      "filename": "transfer_receipt.pdf",
+      "contentType": "application/pdf",
+      "size": 14200,
+      "storagePath": "1787749475159-transfer_receipt.pdf",
+      "attachmentId": "ATT-ca3d82de-092d-4e57-857b-e83cd50c291a",
+      "createdAt": "2026-08-26T13:04:35.160Z"
+    },
+    {
+      "messageId": "MSG-18d280bc-9d14-4e5d-ae0f-44b2877f3226",
+      "requestId": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
+      "filename": "transfer_receipt.pdf",
+      "contentType": "application/pdf",
+      "size": 14200,
+      "storagePath": "1787749520387-transfer_receipt.pdf",
+      "attachmentId": "ATT-1519fbcc-90ec-44a1-8200-0da4ef318ed6",
+      "createdAt": "2026-08-26T13:05:20.388Z"
+    }
+  ],
+  "internalNotes": [],
+  "auditLogs": [
+    {
+      "auditId": "AUD-57fe219a-8151-4156-866e-e75c2f86c7c0",
+      "requestId": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
+      "action": "BRANCH_REPLY_RECEIVED",
+      "performedByUserId": "SYSTEM",
+      "performedByName": "فرع سيهات - المستودع",
+      "oldValue": "draft",
+      "newValue": "new_reply",
+      "details": "Real branch reply received and matched via Level 1: Exact In-Reply-To match (<a003e6a9-e343-6de5-3612-2947789f2b6c@gmail.com>).",
+      "timestamp": "2026-08-26T13:05:20.388Z"
+    },
+    {
+      "auditId": "AUD-b31e83e4-b9b5-4ab9-b609-bc4129b90539",
+      "requestId": "f4c838c1-3795-43ff-a999-250be5b46f22",
+      "action": "BRANCH_REPLY_RECEIVED",
+      "performedByUserId": "SYSTEM",
+      "performedByName": "فرع سيهات - المستودع",
+      "oldValue": "in_progress",
+      "newValue": "new_reply",
+      "details": "Real branch reply received and matched via Level 1: Exact In-Reply-To match (<7684c662-ab9f-ad7e-d1b0-cb16c547f58b@gmail.com>).",
+      "timestamp": "2026-08-26T13:04:35.749Z"
+    },
+    {
+      "auditId": "AUD-84fa7df6-9ee5-442a-b01f-fb0f9f9d5243",
+      "requestId": "f4c838c1-3795-43ff-a999-250be5b46f22",
+      "action": "BRANCH_REPLY_RECEIVED",
+      "performedByUserId": "SYSTEM",
+      "performedByName": "فرع سيهات - المستودع",
+      "oldValue": "draft",
+      "newValue": "new_reply",
+      "details": "Real branch reply received and matched via Level 1: Exact In-Reply-To match (<1f7cbea6-30e2-dfe2-932b-8d20b8b395ca@gmail.com>).",
+      "timestamp": "2026-08-26T13:04:35.160Z"
+    },
+    {
+      "auditId": "AUD-b750a6ca-e370-4b27-b4b1-67a227ad6624",
+      "action": "TASK_CREATED",
+      "performedByUserId": "USR-SUPERADMIN",
+      "performedByName": "Super Admin - مدير النظام",
+      "details": "Task \"jashim\" created and assigned to ياسر محمد - Yaser Mohammed.",
+      "timestamp": "2026-08-26T12:57:16.833Z"
+    },
+    {
+      "auditId": "AUD-1787742359475",
+      "action": "SYSTEM_INITIALIZED",
+      "performedByUserId": "USR-SUPERADMIN",
+      "performedByName": "Super Admin",
+      "timestamp": "2026-08-26T11:05:59.263Z",
+      "details": "SuleimanMail production database initialized with 21 branch records."
+    }
+  ],
+  "tasks": [
+    {
+      "title": "jashim",
+      "description": "",
+      "assignedUserId": "USR-YASER",
+      "assignedUserName": "ياسر محمد - Yaser Mohammed",
+      "frequency": "weekly",
+      "period": "2026-08-26",
+      "status": "pending",
+      "completed": false,
+      "note": "",
+      "taskId": "TSK-615d638b-9b68-4c02-9921-225c4420d7ee",
+      "createdAt": "2026-08-26T12:57:16.832Z",
+      "lastUpdate": "2026-08-26T12:57:16.832Z"
+    }
+  ],
+  "invitations": [],
+  "templates": [
+    {
+      "templateId": "TPL-AR-01",
+      "name": "القالب الرسمي لطلب فرع (عربي)",
+      "language": "ar",
+      "subjectTemplate": "طلب: {{actionName}} | المرجع: {{reference}}",
+      "bodyTemplate": "إدارة الـ IPT - SuleimanMail\nالمرجع: {{reference}}\nالفرع: {{branchName}}\nنوع الإجراء: {{actionName}}\nالموظف المسؤول: {{ownerName}}\n\nنص الطلب والتفاصيل:\n{{notes}}\n\n--------------------------------------------------\nتنبيه هام للفرع:\nيرجى الرد على نفس هذا الإيميل للحفاظ على رقم المرجع واستمرار المحادثة وسرعة المعالجة.",
+      "updatedAt": "2026-08-26T11:05:59.263Z"
+    },
+    {
+      "templateId": "TPL-EN-01",
+      "name": "Official Branch Request Template (English)",
+      "language": "en",
+      "subjectTemplate": "Request: {{actionName}} | Ref: {{reference}}",
+      "bodyTemplate": "IPT Management - SuleimanMail\nReference: {{reference}}\nBranch: {{branchName}}\nAction: {{actionName}}\nAssigned Owner: {{ownerName}}\n\nDirectives & Details:\n{{notes}}\n\n--------------------------------------------------\nImportant Notice for Branch:\nPlease click Reply on this exact email to maintain the reference thread and SLA tracking.",
+      "updatedAt": "2026-08-26T11:05:59.263Z"
+    }
+  ],
+  "settings": {
+    "centralEmail": "infimartbd@gmail.com",
+    "smtpHost": "smtp.gmail.com",
+    "smtpPort": 465,
+    "smtpSecure": false,
+    "smtpUser": "infimartbd@gmail.com",
+    "smtpPassConfigured": true,
+    "imapHost": "imap.gmail.com",
+    "imapPort": 993,
+    "imapTls": true,
+    "imapUser": "infimartbd@gmail.com",
+    "imapPassConfigured": true,
+    "slaHours": 10,
+    "allowEmployeeDirectClose": true,
+    "autoSyncIntervalMinutes": 5,
+    "updatedAt": "2026-08-26T11:05:59.263Z"
+  },
+  "syncState": {
+    "mailbox": "INBOX",
+    "uidValidity": 0,
+    "lastUid": 0,
+    "lastSync": "2026-08-26T11:05:59.263Z",
+    "syncStatus": "syncing",
+    "syncLog": [
+      "System ready for mail synchronization."
+    ]
+  },
+  "unmatchedEmails": [],
+  "broadcasts": [],
+  "messageIndex": {
+    "<1f7cbea6-30e2-dfe2-932b-8d20b8b395ca@gmail.com>": "f4c838c1-3795-43ff-a999-250be5b46f22",
+    "1f7cbea6-30e2-dfe2-932b-8d20b8b395ca@gmail.com": "f4c838c1-3795-43ff-a999-250be5b46f22",
+    "<branch-reply-001-1787749475159@shatialwasl.com.sa>": "f4c838c1-3795-43ff-a999-250be5b46f22",
+    "branch-reply-001-1787749475159@shatialwasl.com.sa": "f4c838c1-3795-43ff-a999-250be5b46f22",
+    "<7684c662-ab9f-ad7e-d1b0-cb16c547f58b@gmail.com>": "f4c838c1-3795-43ff-a999-250be5b46f22",
+    "7684c662-ab9f-ad7e-d1b0-cb16c547f58b@gmail.com": "f4c838c1-3795-43ff-a999-250be5b46f22",
+    "<branch-reply-002-1787749475748@shatialwasl.com.sa>": "f4c838c1-3795-43ff-a999-250be5b46f22",
+    "branch-reply-002-1787749475748@shatialwasl.com.sa": "f4c838c1-3795-43ff-a999-250be5b46f22",
+    "<a003e6a9-e343-6de5-3612-2947789f2b6c@gmail.com>": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
+    "a003e6a9-e343-6de5-3612-2947789f2b6c@gmail.com": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
+    "<branch-reply-001-1787749520386@shatialwasl.com.sa>": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
+    "branch-reply-001-1787749520386@shatialwasl.com.sa": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9"
+  }
+}

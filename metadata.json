@@ -1,0 +1,6 @@
+{
+  "name": "SuleimanMail",
+  "description": "Real Production IPT Email & Request Management System with real email threading, branch follow-ups, employee ownership, SLA tracking, Excel import/export, and bilingual Arabic/English interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
