@@ -4,6 +4,7 @@ import {
   Filter,
   Download,
   PlusCircle,
+  RefreshCw,
   Inbox,
   AlertTriangle,
   Clock,
@@ -135,6 +136,17 @@ export const RequestsListView: React.FC<RequestsListViewProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            id="btn-list-refresh"
+            type="button"
+            onClick={onRefresh}
+            title={isRtl ? 'تحديث القائمة' : 'Refresh list'}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg shadow-2xs transition-colors"
+          >
+            <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
+            <span className="hidden sm:inline">{isRtl ? 'تحديث' : 'Refresh'}</span>
+          </button>
+
           <a
             href={api.getExportUrl('requests')}
             download

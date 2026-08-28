@@ -22,15 +22,15 @@ export const SettingsView: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   // Form states
-  const [centralEmail, setCentralEmail] = useState('infimartbd@gmail.com');
+  const [centralEmail, setCentralEmail] = useState('suleimanabdo@shatialwasl.com.sa');
   const [centralDisplayName, setCentralDisplayName] = useState('Suleiman Group IPT Central');
   const [smtpHost, setSmtpHost] = useState('smtp.gmail.com');
   const [smtpPort, setSmtpPort] = useState(587);
-  const [smtpUser, setSmtpUser] = useState('infimartbd@gmail.com');
+  const [smtpUser, setSmtpUser] = useState('suleimanabdo@shatialwasl.com.sa');
   const [smtpPass, setSmtpPass] = useState('');
   const [imapHost, setImapHost] = useState('imap.gmail.com');
   const [imapPort, setImapPort] = useState(993);
-  const [imapUser, setImapUser] = useState('infimartbd@gmail.com');
+  const [imapUser, setImapUser] = useState('suleimanabdo@shatialwasl.com.sa');
   const [imapPass, setImapPass] = useState('');
   const [autoSyncMinutes, setAutoSyncMinutes] = useState(3);
   const [defaultSlaHours, setDefaultSlaHours] = useState(24);
@@ -48,15 +48,15 @@ export const SettingsView: React.FC = () => {
     try {
       const data = await api.getSettings();
       setSettings(data);
-      setCentralEmail(data.centralEmailAddress || 'infimartbd@gmail.com');
+      setCentralEmail(data.centralEmailAddress || data.centralEmail || 'suleimanabdo@shatialwasl.com.sa');
       setCentralDisplayName(data.centralDisplayName || 'Suleiman Group IPT Central');
       setSmtpHost(data.smtpHost || 'smtp.gmail.com');
       setSmtpPort(data.smtpPort || 587);
-      setSmtpUser(data.smtpUser || 'infimartbd@gmail.com');
+      setSmtpUser(data.smtpUser || 'suleimanabdo@shatialwasl.com.sa');
       setSmtpPass(data.smtpPass || '');
       setImapHost(data.imapHost || 'imap.gmail.com');
       setImapPort(data.imapPort || 993);
-      setImapUser(data.imapUser || 'infimartbd@gmail.com');
+      setImapUser(data.imapUser || 'suleimanabdo@shatialwasl.com.sa');
       setImapPass(data.imapPass || '');
       setAutoSyncMinutes(data.autoSyncIntervalMinutes || 3);
       setDefaultSlaHours(data.defaultSlaHours || 24);

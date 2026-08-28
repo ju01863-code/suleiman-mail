@@ -8,9 +8,12 @@ import {
   PlusCircle,
   Shield,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  KeyRound,
+  Settings
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.js';
+import { AccountSettingsModal } from './AccountSettingsModal.js';
 
 interface NavbarProps {
   onOpenCompose: () => void;
@@ -19,6 +22,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onOpenCompose }) => {
   const { user, language, setLanguage, t, logout, isSyncingMail, triggerMailSync } = useAuth();
   const [syncStatusMsg, setSyncStatusMsg] = useState<string | null>(null);
+  const [showAccountModal, setShowAccountModal] = useState(false);
 
   const handleManualSync = async () => {
     try {
@@ -67,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCompose }) => {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
           <span className="text-slate-400 whitespace-nowrap">{language === 'ar' ? 'البريد المركزي:' : 'Central Mailbox:'}</span>
-          <span className="font-mono text-emerald-400 font-medium whitespace-nowrap">infimartbd@gmail.com</span>
+          <span className="font-mono text-emerald-400 font-medium whitespace-nowrap">suleimanabdo@shatialwasl.com.sa</span>
         </div>
 
         {/* Right / End Actions */}
@@ -128,14 +132,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCompose }) => {
             </button>
           </div>
 
-          {/* User Info & Logout */}
+          {/* User Info & Account Security */}
           <div className="flex items-center gap-2 pl-2 border-slate-700">
-            <div className="text-right rtl:text-left hidden md:block">
-              <div className="text-xs font-medium text-slate-200 leading-tight">{user?.fullName}</div>
-              <div className="text-[10px] text-slate-400 capitalize">
-                {user?.role === 'super_admin' ? 'Super Admin' : user?.role === 'admin' ? 'Admin' : 'Employee'}
+            <button
+              id="btn-account-settings"
+              type="button"
+              onClick={() => setShowAccountModal(true)}
+              title={language === 'ar' ? 'إعدادات الحساب وتغيير كلمة المرور' : 'Account Security & Password'}
+              className="flex items-center gap-2 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-700"
+            >
+              <div className="w-6 h-6 rounded-full bg-slate-700 text-blue-300 flex items-center justify-center font-bold text-xs">
+                {user?.fullName?.slice(0, 1) || 'U'}
               </div>
-            </div>
+              <div className="text-right rtl:text-left hidden md:block">
+                <div className="text-xs font-medium text-slate-200 leading-tight">{user?.fullName}</div>
+                <div className="text-[10px] text-blue-400 capitalize">
+                  {user?.role === 'super_admin' ? 'Super Admin' : user?.role === 'admin' ? 'Admin' : 'Employee'}
+                </div>
+              </div>
+              <KeyRound className="w-3.5 h-3.5 text-slate-400 hover:text-blue-400 hidden sm:block" />
+            </button>
+
             <button
               id="btn-logout"
               onClick={logout}
@@ -147,6 +164,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCompose }) => {
           </div>
         </div>
       </div>
+
+      {/* Account Settings / Password Change Modal */}
+      <AccountSettingsModal
+        isOpen={showAccountModal}
+        onClose={() => setShowAccountModal(false)}
+      />
     </header>
   );
 };

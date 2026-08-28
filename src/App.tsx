@@ -141,6 +141,7 @@ const MainAppContent: React.FC = () => {
                   recentRequests={requests}
                   onOpenRequest={handleOpenRequest}
                   onCompose={() => setShowCompose(true)}
+                  onOpenAdminCenter={() => setCurrentTab('admins')}
                 />
               )}
 
@@ -227,7 +228,7 @@ const MainAppContent: React.FC = () => {
               )}
 
               {currentTab === 'admins' && (
-                <AdminsView users={users} onRefresh={loadData} />
+                <AdminsView users={users} branches={branches} onRefresh={loadData} />
               )}
 
               {currentTab === 'branches' && (

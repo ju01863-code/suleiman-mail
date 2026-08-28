@@ -23,8 +23,47 @@ import {
   EmployeePerformanceMetric,
   RequestStatus,
   PriorityLevel,
-  UserRole
+  UserRole,
+  SystemControls
 } from '../src/types.js';
+
+export const DEFAULT_SYSTEM_CONTROLS: SystemControls = {
+  create_request: true,
+  send_email: true,
+  reply_branch: true,
+  close_request: true,
+  reopen_request: true,
+  file_upload: true,
+  file_download: true,
+  excel_import: true,
+  excel_export: true,
+  report_export: true,
+  delete_files: true,
+  delete_records: true,
+  delete_conversations: true,
+  archive: true,
+  analytics: true,
+  tasks: true,
+  branch_management: true,
+  user_management: true,
+  admin_management: true,
+  templates: true,
+  audit_log: true,
+
+  // Compatibility aliases
+  upload_files: true,
+  download_files: true,
+  excel_upload: true,
+  excel_download: true,
+  export_reports: true,
+  view_archive: true,
+  view_analytics: true,
+  manage_branches: true,
+  manage_users: true,
+  manage_tasks: true,
+  view_audit_log: true,
+  edit_settings: true
+};
 
 interface DatabaseSchema {
   users: (User & { passwordHash: string })[];
@@ -115,18 +154,27 @@ class Database {
 
   private getDefaultData(): DatabaseSchema {
     const now = new Date().toISOString();
-    // Default password is 'Admin@123456'
-    const defaultPasswordHash = bcrypt.hashSync('Admin@123456', 10);
-    // Employee password 'Employee@123456'
-    const employeePasswordHash = bcrypt.hashSync('Employee@123456', 10);
+    // Default password for everyone is 'Admin@2025'
+    const defaultPasswordHash = bcrypt.hashSync(process.env.ADMIN_PASSWORD || 'Admin@2025', 10);
+    const employeePasswordHash = bcrypt.hashSync('Admin@2025', 10);
 
     return {
       users: [
         {
           userId: 'USR-SUPERADMIN',
-          fullName: 'Super Admin - مدير النظام',
-          email: 'infimartbd@gmail.com',
+          fullName: 'Suleiman Abdo - مدير النظام العام (Super Admin)',
+          email: 'suleimanabdo@shatialwasl.com.sa',
           role: 'super_admin',
+          active: true,
+          createdAt: now,
+          updatedAt: now,
+          passwordHash: defaultPasswordHash,
+        },
+        {
+          userId: 'USR-ADMIN-INFIMART',
+          fullName: 'Infimart BD - مسؤول العمليات (Admin)',
+          email: 'infimartbd@gmail.com',
+          role: 'admin',
           active: true,
           createdAt: now,
           updatedAt: now,
@@ -141,16 +189,6 @@ class Database {
           createdAt: now,
           updatedAt: now,
           passwordHash: employeePasswordHash,
-        },
-        {
-          userId: 'USR-ADMIN2',
-          fullName: 'سليمان خالد - Suleiman Khalid',
-          email: 'admin@suleiman.com',
-          role: 'admin',
-          active: true,
-          createdAt: now,
-          updatedAt: now,
-          passwordHash: defaultPasswordHash,
         }
       ],
       branches: INITIAL_BRANCHES.map(b => ({
@@ -171,7 +209,7 @@ class Database {
           auditId: 'AUD-' + Date.now(),
           action: 'SYSTEM_INITIALIZED',
           performedByUserId: 'USR-SUPERADMIN',
-          performedByName: 'Super Admin',
+          performedByName: 'Suleiman Abdo (Super Admin)',
           timestamp: now,
           details: 'SuleimanMail production database initialized with 21 branch records.'
         }
@@ -219,20 +257,23 @@ Please click Reply on this exact email to maintain the reference thread and SLA 
         }
       ],
       settings: {
-        centralEmail: process.env.CENTRAL_EMAIL || 'infimartbd@gmail.com',
+        centralEmail: process.env.CENTRAL_EMAIL || 'suleimanabdo@shatialwasl.com.sa',
+        centralEmailAddress: process.env.CENTRAL_EMAIL || 'suleimanabdo@shatialwasl.com.sa',
+        centralDisplayName: 'IPT Central - SuleimanMail',
         smtpHost: process.env.EMAIL_SMTP_HOST || 'smtp.gmail.com',
         smtpPort: parseInt(process.env.EMAIL_SMTP_PORT || '587', 10),
         smtpSecure: false,
-        smtpUser: process.env.EMAIL_SMTP_USER || 'infimartbd@gmail.com',
+        smtpUser: process.env.EMAIL_SMTP_USER || 'suleimanabdo@shatialwasl.com.sa',
         smtpPassConfigured: Boolean(process.env.EMAIL_SMTP_PASS),
         imapHost: process.env.EMAIL_IMAP_HOST || 'imap.gmail.com',
         imapPort: parseInt(process.env.EMAIL_IMAP_PORT || '993', 10),
         imapTls: true,
-        imapUser: process.env.EMAIL_IMAP_USER || 'infimartbd@gmail.com',
+        imapUser: process.env.EMAIL_IMAP_USER || 'suleimanabdo@shatialwasl.com.sa',
         imapPassConfigured: Boolean(process.env.EMAIL_IMAP_PASS),
         slaHours: 10,
         allowEmployeeDirectClose: true,
         autoSyncIntervalMinutes: 5,
+        controls: { ...DEFAULT_SYSTEM_CONTROLS },
         updatedAt: now,
       },
       syncState: {
@@ -253,7 +294,40 @@ Please click Reply on this exact email to maintain the reference thread and SLA 
     let modified = false;
     const now = new Date().toISOString();
 
-    // Ensure default admin/user account for infimartbd@gmail.com
+    // Ensure system controls and central mailbox are initialized in settings
+    if (!this.data.settings) {
+      this.data.settings = this.getDefaultData().settings;
+      modified = true;
+    } else {
+      // Enforce the real central mailbox is suleimanabdo@shatialwasl.com.sa, NOT infimartbd@gmail.com
+      if (!this.data.settings.centralEmail || this.data.settings.centralEmail.toLowerCase().includes('infimartbd@gmail.com')) {
+        this.data.settings.centralEmail = 'suleimanabdo@shatialwasl.com.sa';
+        this.data.settings.centralEmailAddress = 'suleimanabdo@shatialwasl.com.sa';
+        modified = true;
+      }
+      if (this.data.settings.smtpUser && this.data.settings.smtpUser.toLowerCase().includes('infimartbd@gmail.com')) {
+        this.data.settings.smtpUser = 'suleimanabdo@shatialwasl.com.sa';
+        modified = true;
+      }
+      if (this.data.settings.imapUser && this.data.settings.imapUser.toLowerCase().includes('infimartbd@gmail.com')) {
+        this.data.settings.imapUser = 'suleimanabdo@shatialwasl.com.sa';
+        modified = true;
+      }
+      if (!this.data.settings.controls) {
+        this.data.settings.controls = { ...DEFAULT_SYSTEM_CONTROLS };
+        modified = true;
+      } else {
+        // Backfill any missing controls
+        for (const [k, v] of Object.entries(DEFAULT_SYSTEM_CONTROLS)) {
+          if ((this.data.settings.controls as any)[k] === undefined) {
+            (this.data.settings.controls as any)[k] = v;
+            modified = true;
+          }
+        }
+      }
+    }
+
+    // Ensure default admin/user accounts
     this.createDefaultAccount();
 
     // Ensure all 21 branches exist and backfill codes/aliases/warehouse flags
@@ -317,53 +391,86 @@ Please click Reply on this exact email to maintain the reference thread and SLA 
     }
   }
 
-  // Automatic default admin account creator function as requested
+  // Automatic default admin accounts creator function
   public createDefaultAccount() {
-    const email = "infimartbd@gmail.com";
-    const defaultPass = process.env.ADMIN_PASSWORD || process.env.EMAIL_SMTP_PASS || "Admin@123456";
-    
-    // Check if user already exists
-    const existingUser = this.getUserByEmail(email);
-    
-    if (!existingUser) {
-      // Hash password and insert user into database
+    const superAdminEmail = 'suleimanabdo@shatialwasl.com.sa';
+    const secondAdminEmail = 'infimartbd@gmail.com';
+    const defaultPass = process.env.ADMIN_PASSWORD || 'Admin@2025';
+    const now = new Date().toISOString();
+
+    // 1. Super Admin Account: suleimanabdo@shatialwasl.com.sa
+    const superAdminUser = this.getUserByEmail(superAdminEmail);
+    if (!superAdminUser) {
       const hashedPassword = bcrypt.hashSync(defaultPass, 10);
-      const now = new Date().toISOString();
-      
       this.data.users.unshift({
-        userId: "USR-SUPERADMIN",
-        fullName: "Super Admin (infimartbd)",
-        email: email.toLowerCase().trim(),
-        role: "super_admin",
+        userId: 'USR-SUPERADMIN',
+        fullName: 'Suleiman Abdo - مدير النظام العام (Super Admin)',
+        email: superAdminEmail.toLowerCase().trim(),
+        role: 'super_admin',
         active: true,
         createdAt: now,
         updatedAt: now,
         passwordHash: hashedPassword
       });
-      
       this.save();
-      console.log(`[SuleimanMail] Default account created successfully for ${email}`);
+      console.log(`[SuleimanMail] Super Admin account created for ${superAdminEmail}`);
     } else {
-      // Ensure existing user is active and has super_admin role
       let updated = false;
-      if (!existingUser.active) {
-        existingUser.active = true;
+      if (!superAdminUser.active) {
+        superAdminUser.active = true;
         updated = true;
       }
-      if (existingUser.role !== 'super_admin' && existingUser.role !== 'admin') {
-        existingUser.role = 'super_admin';
+      if (superAdminUser.role !== 'super_admin') {
+        superAdminUser.role = 'super_admin';
         updated = true;
       }
-      // If user sets a custom ADMIN_PASSWORD in environment, update passwordHash
-      if (process.env.ADMIN_PASSWORD) {
-        existingUser.passwordHash = bcrypt.hashSync(process.env.ADMIN_PASSWORD, 10);
+      // If user has no passwordHash set at all, seed it once
+      if (!superAdminUser.passwordHash) {
+        superAdminUser.passwordHash = bcrypt.hashSync(defaultPass, 10);
         updated = true;
       }
       if (updated) {
-        existingUser.updatedAt = new Date().toISOString();
+        superAdminUser.updatedAt = now;
         this.save();
       }
-      console.log(`[SuleimanMail] Default account verified and active for ${email}`);
+    }
+
+    // 2. Second Admin Account: infimartbd@gmail.com
+    const secondAdminUser = this.getUserByEmail(secondAdminEmail);
+    if (!secondAdminUser) {
+      const hashedPassword = bcrypt.hashSync(defaultPass, 10);
+      this.data.users.push({
+        userId: 'USR-ADMIN-INFIMART',
+        fullName: 'Infimart BD - مسؤول العمليات (Admin)',
+        email: secondAdminEmail.toLowerCase().trim(),
+        role: 'admin',
+        active: true,
+        createdAt: now,
+        updatedAt: now,
+        passwordHash: hashedPassword
+      });
+      this.save();
+      console.log(`[SuleimanMail] Second Admin account created for ${secondAdminEmail}`);
+    } else {
+      let updated = false;
+      if (!secondAdminUser.active) {
+        secondAdminUser.active = true;
+        updated = true;
+      }
+      // Guarantee it is at least an admin
+      if (secondAdminUser.role !== 'admin' && secondAdminUser.role !== 'super_admin') {
+        secondAdminUser.role = 'admin';
+        updated = true;
+      }
+      // If user has no passwordHash set at all, seed it once
+      if (!secondAdminUser.passwordHash) {
+        secondAdminUser.passwordHash = bcrypt.hashSync(defaultPass, 10);
+        updated = true;
+      }
+      if (updated) {
+        secondAdminUser.updatedAt = now;
+        this.save();
+      }
     }
   }
 
@@ -433,7 +540,7 @@ Please click Reply on this exact email to maintain the reference thread and SLA 
     if (userIndex === -1) return null;
 
     const existing = this.data.users[userIndex];
-    const isPrimarySuperAdmin = existing.email.toLowerCase() === 'infimartbd@gmail.com' || existing.userId === 'USR-SUPERADMIN';
+    const isPrimarySuperAdmin = existing.email.toLowerCase() === 'suleimanabdo@shatialwasl.com.sa' || existing.userId === 'USR-SUPERADMIN';
 
     if (updates.fullName) existing.fullName = updates.fullName.trim();
     if (updates.email) existing.email = updates.email.toLowerCase().trim();
@@ -441,7 +548,7 @@ Please click Reply on this exact email to maintain the reference thread and SLA 
     // Protect primary super admin from role demotion or suspension
     if (updates.role) {
       if (isPrimarySuperAdmin && updates.role !== 'super_admin') {
-        // Keep as super_admin
+        // Keep permanent super_admin
         existing.role = 'super_admin';
       } else {
         existing.role = updates.role;
@@ -456,6 +563,8 @@ Please click Reply on this exact email to maintain the reference thread and SLA 
       }
     }
 
+    if (updates.employeeCode !== undefined) existing.employeeCode = updates.employeeCode;
+    if (updates.phone !== undefined) existing.phone = updates.phone;
     if (updates.lastLoginAt) existing.lastLoginAt = updates.lastLoginAt;
     if (updates.password) {
       existing.passwordHash = bcrypt.hashSync(updates.password, 10);
@@ -472,14 +581,114 @@ Please click Reply on this exact email to maintain the reference thread and SLA 
     if (userIndex === -1) return false;
 
     const user = this.data.users[userIndex];
-    // Protection: Primary Super Admin or super_admin cannot be deleted
-    if (user.email.toLowerCase() === 'infimartbd@gmail.com' || user.userId === 'USR-SUPERADMIN' || user.role === 'super_admin') {
+    // Protection: Permanent Super Admin or any super_admin cannot be deleted
+    if (user.email.toLowerCase() === 'suleimanabdo@shatialwasl.com.sa' || user.userId === 'USR-SUPERADMIN' || user.role === 'super_admin') {
       return false;
     }
 
     this.data.users.splice(userIndex, 1);
     this.save();
     return true;
+  }
+
+  // --- OTP & AUTHENTICATION FLOW ---
+  private otpMap: Map<string, { code: string; email: string; userId: string; expiresAt: number; attempts: number }> = new Map();
+
+  public createLoginOtp(emailOrId: string): { success: boolean; user?: User; otp?: string; expiresInSeconds?: number; error?: string; errorEn?: string } {
+    const user = this.getUserByEmailOrId(emailOrId);
+    if (!user) {
+      return {
+        success: false,
+        error: `الحساب (${emailOrId}) غير مسجل في النظام.`,
+        errorEn: `User identifier (${emailOrId}) is not registered in the system.`
+      };
+    }
+    if (!user.active) {
+      return {
+        success: false,
+        error: 'الحساب معطل حالياً من قبل مدير النظام. يرجى التواصل مع المسؤول.',
+        errorEn: 'User account is currently deactivated. Please contact the administrator.'
+      };
+    }
+
+    // Generate clean 6-digit random code
+    const code = Math.floor(100000 + Math.random() * 900000).toString();
+    const normalizedEmail = user.email.toLowerCase().trim();
+    const expiresInSeconds = 600; // 10 minutes
+
+    this.otpMap.set(normalizedEmail, {
+      code,
+      email: normalizedEmail,
+      userId: user.userId,
+      expiresAt: Date.now() + expiresInSeconds * 1000,
+      attempts: 0
+    });
+
+    const { passwordHash: _, ...safeUser } = user;
+    return {
+      success: true,
+      user: safeUser,
+      otp: code,
+      expiresInSeconds
+    };
+  }
+
+  public verifyLoginOtp(emailOrId: string, code: string): { success: boolean; user?: User; error?: string; errorEn?: string } {
+    const user = this.getUserByEmailOrId(emailOrId);
+    if (!user) {
+      return {
+        success: false,
+        error: 'المستخدم غير موجود',
+        errorEn: 'User not found'
+      };
+    }
+
+    const normalizedEmail = user.email.toLowerCase().trim();
+    const record = this.otpMap.get(normalizedEmail);
+
+    if (!record) {
+      return {
+        success: false,
+        error: 'رمز التحقق غير موجود أو انتهت صلاحيته. يرجى طلب رمز جديد.',
+        errorEn: 'Verification code not found or expired. Please request a new OTP code.'
+      };
+    }
+
+    if (Date.now() > record.expiresAt) {
+      this.otpMap.delete(normalizedEmail);
+      return {
+        success: false,
+        error: 'انتهت صلاحية رمز التحقق. يرجى طلب رمز جديد.',
+        errorEn: 'Verification code has expired. Please request a new OTP code.'
+      };
+    }
+
+    record.attempts++;
+    if (record.attempts > 5) {
+      this.otpMap.delete(normalizedEmail);
+      return {
+        success: false,
+        error: 'تم تجاوز الحد الأقصى للمحاولات الخاطئة. يرجى طلب رمز جديد.',
+        errorEn: 'Maximum verification attempts exceeded. Please request a new OTP code.'
+      };
+    }
+
+    const cleanCode = String(code).trim();
+    if (cleanCode !== record.code) {
+      return {
+        success: false,
+        error: 'رمز التحقق غير صحيح. يرجى التأكد من الرمز المدخل.',
+        errorEn: 'Incorrect verification code. Please check and try again.'
+      };
+    }
+
+    // Single use verification success
+    this.otpMap.delete(normalizedEmail);
+    const { passwordHash: _, ...safeUser } = user;
+    return {
+      success: true,
+      user: safeUser
+    };
   }
 
   // --- BRANCHES ---
@@ -769,6 +978,57 @@ Please click Reply on this exact email to maintain the reference thread and SLA 
     Object.assign(req, updates);
     this.save();
     return req;
+  }
+
+  public deleteRequest(requestId: string): boolean {
+    const idx = this.data.requests.findIndex(r => r.requestId === requestId);
+    if (idx === -1) return false;
+
+    this.data.requests.splice(idx, 1);
+    // Also remove associated messages, attachments, internal notes
+    this.data.messages = this.data.messages.filter(m => m.requestId !== requestId);
+    this.data.attachments = this.data.attachments.filter(a => a.requestId !== requestId);
+    this.data.internalNotes = this.data.internalNotes.filter(n => n.requestId !== requestId);
+    this.save();
+    return true;
+  }
+
+  public deleteMessage(messageId: string): boolean {
+    const idx = this.data.messages.findIndex(m => m.messageInternalId === messageId || m.internetMessageId === messageId);
+    if (idx === -1) return false;
+
+    const msg = this.data.messages[idx];
+    this.data.messages.splice(idx, 1);
+    // Remove attachments for this message
+    this.data.attachments = this.data.attachments.filter(a => a.messageId !== msg.messageInternalId);
+
+    // Update request stats
+    const req = this.getRequestById(msg.requestId);
+    if (req) {
+      req.messageCount = Math.max(0, (req.messageCount || 1) - 1);
+      if (msg.direction === 'incoming') {
+        req.replyCount = Math.max(0, (req.replyCount || 1) - 1);
+      }
+    }
+
+    this.save();
+    return true;
+  }
+
+  public deleteAttachment(attachmentId: string): boolean {
+    const idx = this.data.attachments.findIndex(a => a.attachmentId === attachmentId);
+    if (idx === -1) return false;
+
+    const att = this.data.attachments[idx];
+    this.data.attachments.splice(idx, 1);
+
+    const req = this.getRequestById(att.requestId);
+    if (req) {
+      req.attachmentCount = Math.max(0, (req.attachmentCount || 1) - 1);
+    }
+
+    this.save();
+    return true;
   }
 
   // --- MESSAGES ---
@@ -1152,6 +1412,75 @@ Please click Reply on this exact email to maintain the reference thread and SLA 
     Object.assign(this.data.settings, updates, { updatedAt: new Date().toISOString() });
     this.save();
     return this.data.settings;
+  }
+
+  // --- SYSTEM CONTROLS & SECURITY ENFORCEMENT ---
+  public getSystemControls(): SystemControls {
+    if (!this.data.settings.controls) {
+      this.data.settings.controls = { ...DEFAULT_SYSTEM_CONTROLS };
+      this.save();
+    }
+    return this.data.settings.controls;
+  }
+
+  public updateSystemControls(controls: Partial<SystemControls>, auditActor?: { userId: string; fullName: string }): SystemControls {
+    if (!this.data.settings.controls) {
+      this.data.settings.controls = { ...DEFAULT_SYSTEM_CONTROLS };
+    }
+
+    Object.assign(this.data.settings.controls, controls);
+    this.data.settings.updatedAt = new Date().toISOString();
+    this.save();
+
+    if (auditActor) {
+      this.logAudit({
+        action: 'SYSTEM_CONTROLS_UPDATED',
+        performedByUserId: auditActor.userId,
+        performedByName: auditActor.fullName,
+        details: `Super Admin updated system controls: ${JSON.stringify(controls)}`
+      });
+    }
+
+    return this.data.settings.controls;
+  }
+
+  public isControlEnabled(controlKey: keyof SystemControls | string): boolean {
+    const controls = this.getSystemControls();
+    if ((controls as any)[controlKey] === false) return false;
+
+    const aliasMap: Record<string, string> = {
+      file_upload: 'upload_files',
+      upload_files: 'file_upload',
+      file_download: 'download_files',
+      download_files: 'file_download',
+      excel_import: 'excel_upload',
+      excel_upload: 'excel_import',
+      excel_export: 'excel_download',
+      excel_download: 'excel_export',
+      report_export: 'export_reports',
+      export_reports: 'report_export',
+      archive: 'view_archive',
+      view_archive: 'archive',
+      analytics: 'view_analytics',
+      view_analytics: 'analytics',
+      tasks: 'manage_tasks',
+      manage_tasks: 'tasks',
+      branch_management: 'manage_branches',
+      manage_branches: 'branch_management',
+      user_management: 'manage_users',
+      manage_users: 'user_management',
+      admin_management: 'manage_admins',
+      manage_admins: 'admin_management',
+      templates: 'edit_templates',
+      edit_templates: 'templates',
+      audit_log: 'view_audit_log',
+      view_audit_log: 'audit_log'
+    };
+
+    const alias = aliasMap[controlKey as string];
+    if (alias && (controls as any)[alias] === false) return false;
+
+    return true;
   }
 
   // --- SYNC STATE & UNMATCHED EMAILS ---

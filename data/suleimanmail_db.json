@@ -2,13 +2,24 @@
   "users": [
     {
       "userId": "USR-SUPERADMIN",
-      "fullName": "Super Admin - مدير النظام",
-      "email": "infimartbd@gmail.com",
+      "fullName": "Suleiman Abdo - مدير النظام العام (Super Admin)",
+      "email": "suleimanabdo@shatialwasl.com.sa",
       "role": "super_admin",
       "active": true,
+      "createdAt": "2026-08-27T19:25:11.704Z",
+      "updatedAt": "2026-08-27T19:39:53.926Z",
+      "passwordHash": "$2b$10$7c1WYyiYTRw4jPgDnGSPsO8UUlHv0igWuV.safutzDRCCWT3twGFm",
+      "lastLoginAt": "2026-08-27T19:39:53.926Z"
+    },
+    {
+      "userId": "USR-ADMIN-INFIMART",
+      "fullName": "Infimart BD - مسؤول العمليات (Admin)",
+      "email": "infimartbd@gmail.com",
+      "role": "admin",
+      "active": true,
       "createdAt": "2026-08-26T11:05:59.263Z",
-      "updatedAt": "2026-08-26T11:05:59.263Z",
-      "passwordHash": "$2b$10$26FRyZyRNSb8LKOifHPJaeDwxVMm/zoot7DPmSocYkfUUhBg.3lNG"
+      "updatedAt": "2026-08-27T19:40:04.857Z",
+      "passwordHash": "$2b$10$x5D4Ao3JXIrRxFw7yNPBruTNSpbU.G/06bCcHM33Uh/S1RSqEm6ZW"
     },
     {
       "userId": "USR-YASER",
@@ -551,6 +562,33 @@
   ],
   "requests": [
     {
+      "requestId": "6bea8b73-09c3-4957-8390-f940c864e4f6",
+      "reference": "SAT109304",
+      "ownerUserId": "USR-SUPERADMIN",
+      "ownerName": "Suleiman Abdo - مدير النظام العام (Super Admin)",
+      "ownerEmail": "suleimanabdo@shatialwasl.com.sa",
+      "branchId": "BR-08",
+      "branchNameAr": "العزيزية / مستودع العزيزية",
+      "branchNameEn": "Aziziyah / Aziziyah Warehouse",
+      "branchEmail": "azizieyh.branch@shatialwasl.com.sa",
+      "actionId": "ACT-01",
+      "actionNameAr": "جرد سوالب",
+      "actionNameEn": "Negative Stock Discrepancy Audit",
+      "subject": "Test",
+      "notes": "Test",
+      "priority": "normal",
+      "createdAt": "2026-08-27T19:27:14.370Z",
+      "status": "waiting_branch_reply",
+      "replyCount": 0,
+      "messageCount": 1,
+      "attachmentCount": 1,
+      "lastMessageAt": "2026-08-27T19:27:15.431Z",
+      "lastOutgoingAt": "2026-08-27T19:27:15.431Z",
+      "sentAt": "2026-08-27T19:27:15.431Z",
+      "outboundMessageId": "<c9aaf7c3-7db4-2e52-4ea1-ee3fdc9b05fe@gmail.com>",
+      "threadRootMessageId": "<c9aaf7c3-7db4-2e52-4ea1-ee3fdc9b05fe@gmail.com>"
+    },
+    {
       "requestId": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
       "reference": "SAT109303",
       "ownerUserId": "USR-SUPERADMIN",
@@ -741,6 +779,22 @@
       "attachmentCount": 1,
       "senderName": "فرع سيهات - المستودع",
       "messageInternalId": "MSG-18d280bc-9d14-4e5d-ae0f-44b2877f3226"
+    },
+    {
+      "requestId": "6bea8b73-09c3-4957-8390-f940c864e4f6",
+      "internetMessageId": "<c9aaf7c3-7db4-2e52-4ea1-ee3fdc9b05fe@gmail.com>",
+      "direction": "outgoing",
+      "from": "infimartbd@gmail.com",
+      "to": [
+        "azizieyh.branch@shatialwasl.com.sa"
+      ],
+      "subject": "طلب: جرد سوالب | المرجع: SAT109304 - Test",
+      "textBody": "إدارة الـ IPT - SuleimanMail\nالمرجع الرسمي: SAT109304\nالفرع: العزيزية / مستودع العزيزية\nنوع الإجراء: جرد سوالب\nالموظف المسؤول (المالك): Suleiman Abdo - مدير النظام العام (Super Admin) (suleimanabdo@shatialwasl.com.sa)\n\nنص الطلب والتوجيهات:\nTest\n\n--------------------------------------------------\nتنبيه هام للفرع:\nيرجى الضغط على (رد / Reply) على هذا الإيميل للحفاظ على رقم المرجع واستمرار المحادثة وسرعة المعالجة.",
+      "sentAt": "2026-08-27T19:27:15.431Z",
+      "hasAttachments": true,
+      "attachmentCount": 1,
+      "senderName": "Suleiman Abdo - مدير النظام العام (Super Admin)",
+      "messageInternalId": "MSG-d4ceb04a-9ffe-4b82-b476-c108147c1e53"
     }
   ],
   "attachments": [
@@ -763,10 +817,47 @@
       "storagePath": "1787749520387-transfer_receipt.pdf",
       "attachmentId": "ATT-1519fbcc-90ec-44a1-8200-0da4ef318ed6",
       "createdAt": "2026-08-26T13:05:20.388Z"
+    },
+    {
+      "messageId": "MSG-d4ceb04a-9ffe-4b82-b476-c108147c1e53",
+      "requestId": "6bea8b73-09c3-4957-8390-f940c864e4f6",
+      "filename": "Book1 (1).xlsx",
+      "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "size": 12860,
+      "storagePath": "1787858834366-74839521-Book1__1_.xlsx",
+      "attachmentId": "ATT-69831d40-d37e-4b06-960f-d603ceeaa5ce",
+      "createdAt": "2026-08-27T19:27:15.431Z"
     }
   ],
   "internalNotes": [],
   "auditLogs": [
+    {
+      "auditId": "AUD-a2a9986a-5e48-42b8-bd11-b6d567c484a7",
+      "action": "USER_LOGIN_SUCCESS",
+      "performedByUserId": "USR-SUPERADMIN",
+      "performedByName": "Suleiman Abdo - مدير النظام العام (Super Admin)",
+      "details": "User Suleiman Abdo - مدير النظام العام (Super Admin) (suleimanabdo@shatialwasl.com.sa) logged in successfully via OTP verification.",
+      "timestamp": "2026-08-27T19:39:53.927Z"
+    },
+    {
+      "auditId": "AUD-9753d024-ec51-453f-b6dd-e32887274dee",
+      "action": "USER_LOGIN_OTP_REQUESTED",
+      "performedByUserId": "USR-SUPERADMIN",
+      "performedByName": "Suleiman Abdo - مدير النظام العام (Super Admin)",
+      "details": "Login OTP requested for suleimanabdo@shatialwasl.com.sa. Dispatched: YES.",
+      "timestamp": "2026-08-27T19:39:47.466Z"
+    },
+    {
+      "auditId": "AUD-c5f69eb4-d1ea-4754-b2fd-d5e8803d8abc",
+      "requestId": "6bea8b73-09c3-4957-8390-f940c864e4f6",
+      "action": "REQUEST_CREATED_AND_SENT",
+      "performedByUserId": "USR-SUPERADMIN",
+      "performedByName": "Suleiman Abdo - مدير النظام العام (Super Admin)",
+      "oldValue": "draft",
+      "newValue": "waiting_branch_reply",
+      "details": "Request created with Ref SAT109304 and dispatched to azizieyh.branch@shatialwasl.com.sa with Message-ID: <c9aaf7c3-7db4-2e52-4ea1-ee3fdc9b05fe@gmail.com>",
+      "timestamp": "2026-08-27T19:27:15.431Z"
+    },
     {
       "auditId": "AUD-57fe219a-8151-4156-866e-e75c2f86c7c0",
       "requestId": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
@@ -867,7 +958,29 @@
     "slaHours": 10,
     "allowEmployeeDirectClose": true,
     "autoSyncIntervalMinutes": 5,
-    "updatedAt": "2026-08-26T11:05:59.263Z"
+    "updatedAt": "2026-08-26T11:05:59.263Z",
+    "controls": {
+      "create_request": true,
+      "send_email": true,
+      "reply_branch": true,
+      "close_request": true,
+      "reopen_request": true,
+      "upload_files": true,
+      "download_files": true,
+      "excel_upload": true,
+      "excel_download": true,
+      "export_reports": true,
+      "delete_records": true,
+      "delete_conversations": true,
+      "delete_files": true,
+      "view_archive": true,
+      "view_analytics": true,
+      "manage_branches": true,
+      "manage_users": true,
+      "manage_tasks": true,
+      "view_audit_log": true,
+      "edit_settings": true
+    }
   },
   "syncState": {
     "mailbox": "INBOX",
@@ -893,6 +1006,8 @@
     "<a003e6a9-e343-6de5-3612-2947789f2b6c@gmail.com>": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
     "a003e6a9-e343-6de5-3612-2947789f2b6c@gmail.com": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
     "<branch-reply-001-1787749520386@shatialwasl.com.sa>": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
-    "branch-reply-001-1787749520386@shatialwasl.com.sa": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9"
+    "branch-reply-001-1787749520386@shatialwasl.com.sa": "e1d7f811-76e3-44f7-b67e-58f65d8a74c9",
+    "<c9aaf7c3-7db4-2e52-4ea1-ee3fdc9b05fe@gmail.com>": "6bea8b73-09c3-4957-8390-f940c864e4f6",
+    "c9aaf7c3-7db4-2e52-4ea1-ee3fdc9b05fe@gmail.com": "6bea8b73-09c3-4957-8390-f940c864e4f6"
   }
 }

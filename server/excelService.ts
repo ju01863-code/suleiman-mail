@@ -235,7 +235,7 @@ export class ExcelService {
         const fullName = String(row['Full Name'] || row['fullName'] || '').trim();
         const email = String(row['Email'] || row['email'] || '').trim().toLowerCase();
         const role = String(row['Role (employee/admin)'] || row['role'] || 'employee').trim().toLowerCase();
-        const password = String(row['Default Password'] || row['password'] || 'Employee@123456').trim();
+        const password = String(row['Default Password'] || row['password'] || 'Admin@2025').trim();
 
         if (!fullName) {
           result.invalidCount++;

@@ -11,7 +11,12 @@ import {
   TrendingUp,
   ChevronRight,
   ChevronLeft,
-  Sparkles
+  Sparkles,
+  Shield,
+  Sliders,
+  Users,
+  Building2,
+  Lock
 } from 'lucide-react';
 import { DashboardStats, IPTRequest } from '../types.js';
 import { useAuth } from '../context/AuthContext.js';
@@ -21,15 +26,17 @@ interface DashboardViewProps {
   recentRequests: IPTRequest[];
   onOpenRequest: (requestId: string) => void;
   onCompose: () => void;
+  onOpenAdminCenter?: () => void;
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
   stats,
   recentRequests,
   onOpenRequest,
-  onCompose
+  onCompose,
+  onOpenAdminCenter
 }) => {
-  const { t, language, isEmployee } = useAuth();
+  const { t, language, isEmployee, isAdmin, isSuperAdmin } = useAuth();
   const isRtl = language === 'ar';
 
   const statCards = [
@@ -113,15 +120,71 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {t.dashboard.subtitle}
           </p>
         </div>
-        <button
-          id="btn-dash-new-request"
-          onClick={onCompose}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-sm transition-all"
-        >
-          <Sparkles className="w-4 h-4" />
-          <span>{t.compose.title}</span>
-        </button>
+        <div className="flex items-center gap-2.5">
+          {isAdmin && onOpenAdminCenter && (
+            <button
+              id="btn-dash-admin-center"
+              onClick={onOpenAdminCenter}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg shadow-2xs transition-all"
+            >
+              <Shield className="w-4 h-4 text-blue-600" />
+              <span>{isRtl ? 'مركز التحكم الإداري (ADMIN)' : 'ADMIN CONTROL CENTER'}</span>
+              <span className="text-[10px] bg-blue-600 text-white px-1.5 py-0.5 rounded font-extrabold uppercase">
+                {isSuperAdmin ? 'SUPER' : 'ADMIN'}
+              </span>
+            </button>
+          )}
+          <button
+            id="btn-dash-new-request"
+            onClick={onCompose}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-sm transition-all"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>{t.compose.title}</span>
+          </button>
+        </div>
       </div>
+
+      {/* Prominent Admin Bar (Only for Super Admin and Admin) */}
+      {isAdmin && onOpenAdminCenter && (
+        <div
+          id="banner-admin-control-center"
+          className="p-4 rounded-xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white border border-blue-900/50 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-blue-600/30 border border-blue-500/40 text-blue-400 flex items-center justify-center shrink-0">
+              <Shield className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">
+                  {isRtl ? 'لوحة القيادة الإدارية المركزية' : 'CENTRAL MANAGEMENT'}
+                </span>
+                <span className="text-[10px] font-extrabold bg-blue-500 text-slate-950 px-2 py-0.5 rounded-full uppercase">
+                  {isSuperAdmin ? 'SUPER ADMIN ACCESS' : 'ADMIN ACCESS'}
+                </span>
+              </div>
+              <h3 className="text-sm font-bold text-white mt-0.5">
+                {isRtl ? 'مركز التحكم الإداري (ADMIN CONTROL CENTER)' : 'ADMIN CONTROL CENTER'}
+              </h3>
+              <p className="text-xs text-slate-300">
+                {isRtl
+                  ? 'إدارة المستخدمين، المسؤولين، الفروع، قوالب البريد، ضوابط النظام الـ 21، وسياسات الحماية.'
+                  : 'Manage users, admins, branches, email templates, 21 live system controls, and security.'}
+              </p>
+            </div>
+          </div>
+          <button
+            id="btn-banner-open-admin-center"
+            onClick={onOpenAdminCenter}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold text-slate-950 bg-white hover:bg-blue-50 rounded-xl shadow-md transition-all shrink-0 hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <Sliders className="w-4 h-4 text-blue-600" />
+            <span>{isRtl ? 'فتح مركز التحكم الإداري' : 'Open Admin Control Center'}</span>
+            {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+          </button>
+        </div>
+      )}
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">

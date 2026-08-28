@@ -225,6 +225,45 @@ export interface EmailSyncState {
   syncLog?: string[];
 }
 
+export interface SystemControls {
+  create_request: boolean;
+  send_email: boolean;
+  reply_branch: boolean;
+  close_request: boolean;
+  reopen_request: boolean;
+  file_upload: boolean;
+  file_download: boolean;
+  excel_import: boolean;
+  excel_export: boolean;
+  report_export: boolean;
+  delete_files: boolean;
+  delete_records: boolean;
+  delete_conversations: boolean;
+  archive: boolean;
+  analytics: boolean;
+  tasks: boolean;
+  branch_management: boolean;
+  user_management: boolean;
+  admin_management: boolean;
+  templates: boolean;
+  audit_log: boolean;
+
+  // Compatibility aliases
+  upload_files?: boolean;
+  download_files?: boolean;
+  excel_upload?: boolean;
+  excel_download?: boolean;
+  export_reports?: boolean;
+  view_archive?: boolean;
+  view_analytics?: boolean;
+  manage_branches?: boolean;
+  manage_users?: boolean;
+  manage_tasks?: boolean;
+  view_audit_log?: boolean;
+  edit_settings?: boolean;
+  [key: string]: boolean | undefined;
+}
+
 export interface SystemSettings {
   centralEmail: string;
   centralEmailAddress?: string;
@@ -245,6 +284,7 @@ export interface SystemSettings {
   defaultSlaHours?: number;
   allowEmployeeDirectClose: boolean;
   autoSyncIntervalMinutes: number;
+  controls?: SystemControls;
   updatedAt: string;
 }
 

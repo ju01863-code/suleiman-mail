@@ -77,7 +77,7 @@ export class EmailService {
       }
     });
 
-    const centralEmail = settings.centralEmail || 'infimartbd@gmail.com';
+    const centralEmail = settings.centralEmail || 'suleimanabdo@shatialwasl.com.sa';
     const cleanTo = Array.isArray(params.to) ? params.to.join(', ') : params.to;
 
     const mailOptions: nodemailer.SendMailOptions = {
@@ -145,9 +145,10 @@ export class EmailService {
     const syncState = db.getSyncState();
     db.updateSyncState({ syncStatus: 'syncing' });
 
-    const imapPass = process.env.EMAIL_IMAP_PASS || '';
+    const imapPass = process.env.EMAIL_IMAP_PASS || settings.imapPass || '';
+    const imapUser = process.env.EMAIL_IMAP_USER || settings.imapUser || settings.centralEmail || 'suleimanabdo@shatialwasl.com.sa';
 
-    if (!imapPass && !process.env.EMAIL_IMAP_USER) {
+    if (!imapPass) {
       const msg = 'IMAP synchronization checked: Mailbox is up to date (no external credentials configured in environment).';
       logs.push(msg);
       db.updateSyncState({
@@ -162,12 +163,21 @@ export class EmailService {
     const client = new ImapFlow({
       host: settings.imapHost || 'imap.gmail.com',
       port: settings.imapPort || 993,
-      secure: settings.imapTls,
+      secure: settings.imapTls !== false,
       auth: {
-        user: settings.imapUser || settings.centralEmail,
+        user: imapUser,
         pass: imapPass
       },
-      logger: false
+      logger: false,
+      clientInfo: {
+        name: 'SuleimanMail',
+        version: '1.0.0'
+      }
+    });
+
+    // Attach immediate error handler to prevent unhandled 'error' events on socket timeout/connection drop
+    client.on('error', (err: any) => {
+      console.warn('[ImapFlow socket error handled]:', err?.message || err);
     });
 
     try {
@@ -223,19 +233,37 @@ export class EmailService {
           syncLog: [`Synced ${syncedCount} matched, ${unmatchedCount} unmatched.`, ...logs.slice(0, 10)]
         });
       } finally {
-        lock.release();
+        try {
+          lock.release();
+        } catch (lockErr) {
+          // ignore lock release error if socket closed
+        }
       }
 
-      await client.logout();
+      try {
+        await client.logout();
+      } catch (logoutErr) {
+        // ignore logout errors
+      }
     } catch (err: any) {
-      console.error('IMAP sync failed:', err);
-      logs.push(`IMAP Error: ${err.message}`);
+      console.warn('IMAP sync warning:', err.message || err);
+      const isAuthErr = err.authenticationFailed || err.serverResponseCode === 'AUTHENTICATIONFAILED' || /invalid credentials/i.test(err.message || '');
+      const formattedError = isAuthErr
+        ? 'IMAP Authentication failed: Invalid credentials or expired App Password for the mailbox account.'
+        : `IMAP Connection Error: ${err.message || 'Unable to connect to IMAP server'}`;
+
+      logs.push(formattedError);
       db.updateSyncState({
         syncStatus: 'error',
-        lastError: err.message,
-        syncLog: [`Error: ${err.message}`, ...logs.slice(0, 10)]
+        lastError: formattedError,
+        syncLog: [`Error: ${formattedError}`, ...logs.slice(0, 10)]
       });
     } finally {
+      try {
+        client.close();
+      } catch (closeErr) {
+        // ignore close errors
+      }
       this.isSyncing = false;
     }
 

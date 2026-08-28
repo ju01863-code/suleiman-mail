@@ -18,7 +18,8 @@ import {
   FileSpreadsheet,
   History,
   Settings,
-  MailQuestion
+  MailQuestion,
+  Shield
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.js';
 import { DashboardStats } from '../types.js';
@@ -52,7 +53,7 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab, stats }) => {
-  const { isAdmin, isSuperAdmin, isEmployee, t } = useAuth();
+  const { isAdmin, isSuperAdmin, isEmployee, t, language } = useAuth();
 
   const navItemClass = (tab: ActiveTab) => {
     const isActive = currentTab === tab;
@@ -82,6 +83,28 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab, stats
                 <span>{t.nav.dashboard}</span>
               </div>
             </button>
+
+            {isAdmin && (
+              <button
+                id="tab-admin-center-top"
+                onClick={() => onSelectTab('admins')}
+                className={`w-full flex items-center justify-between px-3 py-2 text-xs font-bold rounded-lg transition-all text-start border ${
+                  currentTab === 'admins'
+                    ? 'bg-blue-700 text-white border-blue-800 shadow-sm'
+                    : 'bg-gradient-to-r from-blue-50 to-indigo-50/60 text-blue-900 border-blue-200/80 hover:bg-blue-100/80 hover:border-blue-300'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <Shield className={`w-4 h-4 ${currentTab === 'admins' ? 'text-white' : 'text-blue-600'}`} />
+                  <span className="tracking-wide">{language === 'ar' ? 'مركز التحكم الإداري (ADMIN)' : 'ADMIN CONTROL CENTER'}</span>
+                </div>
+                <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-md uppercase tracking-wider ${
+                  currentTab === 'admins' ? 'bg-white/20 text-white' : 'bg-blue-600 text-white'
+                }`}>
+                  {isSuperAdmin ? 'SUPER' : 'ADMIN'}
+                </span>
+              </button>
+            )}
 
             <button
               id="tab-today"

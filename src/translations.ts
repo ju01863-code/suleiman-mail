@@ -7,7 +7,7 @@ export const translations = {
     appName: 'سليمان ميل - عمليات IPT المركزية',
     appSubtitle: 'النظام المركزي لإدارة ومتابعة طلبات ومراسلات الفروع والمستودعات',
     systemName: 'SuleimanMail',
-    centralMailbox: 'صندوق البريد المركزي: infimartbd@gmail.com',
+    centralMailbox: 'صندوق البريد المركزي: suleimanabdo@shatialwasl.com.sa',
     switchLanguage: 'English',
     
     // Navigation
@@ -253,7 +253,7 @@ export const translations = {
       title: 'إعدادات البريد المركزي والربط التقني',
       subtitle: 'التحكم بالحساب المركزي، بروتوكولات SMTP/IMAP، واختبار الاتصال المباشر',
       centralEmailLabel: 'عنوان البريد المركزي للـ IPT',
-      centralEmailHelp: 'البريد الافتراضي الحالي: infimartbd@gmail.com. يمكن تغييره بأي وقت لحساب الشركة أو المدير.',
+      centralEmailHelp: 'البريد الافتراضي المركزي: suleimanabdo@shatialwasl.com.sa. يتم استخدامه لإرسال واستقبال كافة طلبات الفروع.',
       smtpSection: 'إعدادات إرسال البريد (SMTP)',
       smtpHost: 'خادم SMTP',
       smtpPort: 'منفذ SMTP',
@@ -384,7 +384,7 @@ export const translations = {
     appName: 'SuleimanMail - Central IPT Operations',
     appSubtitle: 'Central IPT Branch & Warehouse Request & Email Management System',
     systemName: 'SuleimanMail',
-    centralMailbox: 'Central Mailbox: infimartbd@gmail.com',
+    centralMailbox: 'Central Mailbox: suleimanabdo@shatialwasl.com.sa',
     switchLanguage: 'العربية',
 
     // Navigation
@@ -630,7 +630,7 @@ export const translations = {
       title: 'Central Mailbox & Integration Settings',
       subtitle: 'Configure central IPT address, SMTP/IMAP credentials, and live connection tests',
       centralEmailLabel: 'Central IPT Mailbox Address',
-      centralEmailHelp: 'Current initial mailbox: infimartbd@gmail.com. Can be updated anytime to company or management address.',
+      centralEmailHelp: 'Default central mailbox: suleimanabdo@shatialwasl.com.sa. Used for official branch email routing and replies.',
       smtpSection: 'SMTP Outgoing Mail Settings',
       smtpHost: 'SMTP Host',
       smtpPort: 'SMTP Port',

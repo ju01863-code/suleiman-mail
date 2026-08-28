@@ -13,6 +13,7 @@ import {
   EmailTemplate,
   EmailSyncState,
   SystemSettings,
+  SystemControls,
   UnmatchedEmail,
   BroadcastRequest,
   DashboardStats,
@@ -44,6 +45,7 @@ class ApiClient {
 
   private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
     const headers: Record<string, string> = {
+      Accept: 'application/json',
       ...(options.headers as Record<string, string> || {}),
     };
 
@@ -56,35 +58,89 @@ class ApiClient {
       headers['Content-Type'] = 'application/json';
     }
 
-    const response = await fetch(`/api${endpoint}`, {
+    const cleanPath = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+    const targetUrl = cleanPath.startsWith('/api/') || cleanPath === '/api'
+      ? cleanPath
+      : `/api${cleanPath}`;
+
+    const response = await fetch(targetUrl, {
       ...options,
       headers
     });
 
+    const contentType = response.headers.get('content-type') || '';
+    const isJson = contentType.includes('application/json');
+
     if (!response.ok) {
       let errorMessage = `HTTP ${response.status}: ${response.statusText}`;
-      try {
-        const errorData = await response.json();
-        if (errorData.error) {
-          errorMessage = errorData.error;
+      if (isJson) {
+        try {
+          const errorData = await response.json();
+          if (errorData.error) {
+            errorMessage = errorData.error;
+          } else if (errorData.errorEn) {
+            errorMessage = errorData.errorEn;
+          } else if (errorData.message) {
+            errorMessage = errorData.message;
+          }
+        } catch (e) {
+          // Ignore JSON parse error in error handler
         }
-      } catch (e) {
-        // Ignore json parse error
+      } else {
+        const text = await response.text();
+        if (text.startsWith('<!doctype') || text.startsWith('<html')) {
+          errorMessage = `API [${options.method || 'GET'} ${targetUrl}] returned HTML instead of JSON (Status ${response.status})`;
+        } else if (text) {
+          errorMessage = text.slice(0, 200);
+        }
       }
       throw new Error(errorMessage);
+    }
+
+    if (!isJson) {
+      const text = await response.text();
+      throw new Error(`API [${options.method || 'GET'} ${targetUrl}] returned non-JSON content [${contentType || 'text/html'}]: ${text.slice(0, 150)}`);
     }
 
     return response.json() as Promise<T>;
   }
 
   // --- AUTH ---
-  public async login(emailOrUserId: string, password: string): Promise<{ token: string; user: User }> {
-    const res = await this.request<{ token: string; user: User }>('/auth/login', {
+  public async login(emailOrUserId: string, password: string): Promise<{ success: boolean; token: string; user: User }> {
+    const res = await this.request<{ success?: boolean; token: string; user: User }>('/auth/login', {
       method: 'POST',
       body: JSON.stringify({ email: emailOrUserId, password })
     });
-    this.setToken(res.token);
-    return res;
+    if (res.token) {
+      this.setToken(res.token);
+    }
+    return {
+      success: true,
+      token: res.token,
+      user: res.user
+    };
+  }
+
+  // Backward-compatible direct delegates (no OTP required)
+  public async loginInitiate(emailOrUserId: string, password: string): Promise<any> {
+    const res = await this.login(emailOrUserId, password);
+    return {
+      success: true,
+      requireOtp: false,
+      token: res.token,
+      user: res.user
+    };
+  }
+
+  public async loginVerifyOtp(emailOrUserId: string, otp: string): Promise<any> {
+    return this.request('/auth/login-verify-otp', {
+      method: 'POST',
+      body: JSON.stringify({ email: emailOrUserId, otp })
+    });
+  }
+
+  public async loginResendOtp(emailOrUserId: string): Promise<any> {
+    return { success: true, message: 'OTP is not required' };
   }
 
   public async getMe(): Promise<{ user: User }> {
@@ -332,6 +388,10 @@ class ApiClient {
     });
   }
 
+  public async addUser(data: any): Promise<User> {
+    return this.createUser(data);
+  }
+
   public async updateUser(userId: string, updates: any): Promise<User> {
     return this.request<User>(`/users/${userId}`, {
       method: 'PUT',
@@ -346,8 +406,40 @@ class ApiClient {
     });
   }
 
+  public async changeUserRole(userId: string, role: string): Promise<{ success: boolean; user: User; message: string }> {
+    return this.request<{ success: boolean; user: User; message: string }>(`/users/${userId}/change-role`, {
+      method: 'POST',
+      body: JSON.stringify({ role })
+    });
+  }
+
+  public async toggleUserStatus(userId: string, active?: boolean): Promise<{ success: boolean; user: User; active: boolean }> {
+    return this.request<{ success: boolean; user: User; active: boolean }>(`/users/${userId}/toggle-status`, {
+      method: 'POST',
+      body: active !== undefined ? JSON.stringify({ active }) : undefined
+    });
+  }
+
   public async deleteUser(userId: string): Promise<{ success: boolean; message: string }> {
     return this.request<{ success: boolean; message: string }>(`/users/${userId}`, {
+      method: 'DELETE'
+    });
+  }
+
+  public async deleteRequest(requestId: string): Promise<{ success: boolean; message: string }> {
+    return this.request<{ success: boolean; message: string }>(`/requests/${requestId}`, {
+      method: 'DELETE'
+    });
+  }
+
+  public async deleteMessage(messageId: string): Promise<{ success: boolean; message: string }> {
+    return this.request<{ success: boolean; message: string }>(`/messages/${messageId}`, {
+      method: 'DELETE'
+    });
+  }
+
+  public async deleteAttachment(attachmentId: string): Promise<{ success: boolean; message: string }> {
+    return this.request<{ success: boolean; message: string }>(`/attachments/${attachmentId}`, {
       method: 'DELETE'
     });
   }
@@ -494,7 +586,7 @@ class ApiClient {
     return this.request<AuditLog[]>(`/audit-logs?limit=${limit}`);
   }
 
-  // --- SETTINGS ---
+  // --- SETTINGS & CONTROLS ---
   public async getSettings(): Promise<SystemSettings> {
     return this.request<SystemSettings>('/settings');
   }
@@ -503,6 +595,21 @@ class ApiClient {
     return this.request<SystemSettings>('/settings', {
       method: 'PUT',
       body: JSON.stringify(updates)
+    });
+  }
+
+  public async getSystemControls(): Promise<{ success: boolean; controls: SystemControls }> {
+    const res = await this.request<{ success?: boolean; controls: SystemControls }>('/system-controls');
+    return {
+      success: true,
+      controls: res.controls
+    };
+  }
+
+  public async updateSystemControls(controls: Partial<SystemControls>): Promise<{ success: boolean; message: string; controls: SystemControls }> {
+    return this.request<{ success: boolean; message: string; controls: SystemControls }>('/system-controls', {
+      method: 'PUT',
+      body: JSON.stringify({ controls })
     });
   }
 
